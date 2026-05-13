@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-mirror-bg text-white/90 antialiased;
+  background-color: #0b0f14;
+}
+
+::selection {
+  background: rgba(77, 166, 255, 0.35);
+  color: #fff;
+}
+
+/* Slow field: gentler UI rhythm (interaction pacing only, not a care "mode"). */
+html[data-slow-field="on"] :where(button, a, input, textarea, select) {
+  transition-duration: 380ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-slow-field="on"] {
+  scroll-behavior: smooth;
+}
+
+/* Mapbox overrides for seamless dark chrome */
+.mapboxgl-ctrl-logo,
+.mapboxgl-ctrl-attrib {
+  filter: invert(1) grayscale(1);
+  opacity: 0.35 !important;
+}
+
+.mapboxgl-ctrl-attrib a {
+  color: rgba(255, 255, 255, 0.45) !important;
+}
